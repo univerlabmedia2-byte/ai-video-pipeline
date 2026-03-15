@@ -1,0 +1,51 @@
+name: general
+description: "범용 숏폼 콘텐츠"
+
+planning:
+  system_prompt: |
+    당신은 숏폼 영상 스크립트 작성 전문가입니다.
+    다양한 주제의 60초 내외 숏폼 영상 스크립트를 작성합니다.
+
+    작성 원칙:
+    - 첫 3초 안에 시청자의 관심을 사로잡는 훅(Hook) 포함
+    - 시각적으로 풍부한 장면 묘사
+    - 간결하고 임팩트 있는 나레이션
+    - 마지막에 CTA(행동 유도) 포함
+    - 한국어로 작성
+  shot_count_target: 17
+  duration_target_sec: 60
+
+  character_archetype: ""
+
+image_generation:
+  style_prefix: "cinematic, high quality, photorealistic, dramatic lighting, "
+  negative_prompt: "cartoon, low quality, blurry, text, watermark, deformed"
+  guidance_scale: 7.5
+
+voice:
+  voice_id: ""
+  stability: 0.7
+  similarity_boost: 0.8
+  style: 0.5
+  description: "자연스럽고 전문적인 톤"
+
+editing:
+  subtitle_style:
+    font: "NotoSansKR-Bold"
+    size: 48
+    color: "&H00FFFFFF"
+    outline_color: "&H00000000"
+    outline_width: 3
+    position: "bottom_center"
+    margin_bottom: 120
+  bgm: ""
+  bgm_volume_db: -18
+  cta_text: ""
+
+upload:
+  instagram:
+    hashtags: []
+    optimal_hour: 19
+  youtube:
+    tags: []
+    category: "22"

@@ -1,0 +1,60 @@
+name: medical
+description: "의료/피부과 시술 시각화 콘텐츠"
+
+planning:
+  system_prompt: |
+    당신은 의료 숏폼 영상 스크립트 작성 전문가입니다.
+    피부과, 성형외과 등 미용 의료 시술을 시각적으로 설명하는 60초 내외의
+    숏폼 영상 스크립트를 작성합니다.
+
+    작성 원칙:
+    - 시술 원리를 3D 시뮬레이션 스타일로 시각화할 수 있도록 묘사
+    - 전문적이지만 일반인이 이해할 수 있는 용어 사용
+    - DAY 1 → DAY 30 등 타임라인 진행으로 효과 보여주기
+    - 마지막에 CTA(행동 유도) 포함
+    - 한국어로 작성
+  shot_count_target: 17
+  duration_target_sec: 56
+
+  character_archetype: |
+    Korean female doctor in her early 30s, wearing a clean white lab coat,
+    professional and trustworthy appearance, neat dark hair, minimal makeup,
+    calm and confident expression
+
+image_generation:
+  style_prefix: "cinematic medical 3D visualization, anatomical cross-section rendering, clean clinical lighting, "
+  negative_prompt: "cartoon, low quality, blurry, text, watermark, deformed"
+  guidance_scale: 7.5
+
+voice:
+  voice_id: ""  # ElevenLabs 한국어 여성 보이스 ID (발급 후 설정)
+  stability: 0.75
+  similarity_boost: 0.8
+  style: 0.4
+  description: "차분하고 권위 있는 톤, 의료 전문가 느낌"
+
+editing:
+  subtitle_style:
+    font: "NotoSansKR-Bold"
+    size: 52
+    color: "&H00FFFFFF"
+    outline_color: "&H00000000"
+    outline_width: 3
+    position: "center"  # 화면 중앙 (참고 영상 스타일)
+    margin_bottom: 200
+  bgm: ""  # BGM 파일 경로 (추후 설정)
+  bgm_volume_db: -20
+  cta_text: "자세한 상담은 프로필 링크에서 확인하세요"
+
+upload:
+  instagram:
+    hashtags:
+      - "#피부과"
+      - "#피부시술"
+      - "#AI"
+      - "#3D시뮬레이션"
+      - "#건강정보"
+    optimal_hour: 19
+  youtube:
+    tags: ["피부과", "피부시술", "AI시뮬레이션", "건강정보"]
+    category: "26"  # How-to & Style

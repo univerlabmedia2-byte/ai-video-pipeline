@@ -1,0 +1,46 @@
+# AI Video Pipeline - Global Settings
+# API 키는 환경변수로 관리: ANTHROPIC_API_KEY, FAL_KEY, ELEVENLABS_API_KEY
+
+defaults:
+  duration_target_sec: 60
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  language: "ko"
+  fps: 30
+
+image_generation:
+  provider: "fal"  # fal, local (로컬 Flux), replicate
+  model: "fal-ai/flux/dev"
+  num_variants: 4  # 레퍼런스 캐릭터 생성 시 변형 수
+  face_consistency:
+    method: "ip-adapter"  # ip-adapter, lora, prompt-only
+    model: "fal-ai/ip-adapter-face-id"
+
+video_generation:
+  provider: "fal"
+  model: "fal-ai/kling-video/v3/pro/image-to-video"
+  fallback_model: "fal-ai/runway-gen4/turbo/image-to-video"
+  shot_duration_sec: 5
+  max_parallel: 4
+
+voice:
+  provider: "elevenlabs"
+  model: "eleven_v3"
+  default_voice_id: ""  # 프로젝트별 설정
+
+editing:
+  subtitle_font: "NotoSansKR-Bold"
+  subtitle_size: 48
+  subtitle_color: "&H00FFFFFF"
+  subtitle_outline: 3
+  bgm_volume_db: -18
+  transition_type: "crossfade"
+  transition_duration_sec: 0.4
+
+upload:
+  instagram:
+    optimal_hour: 19
+  youtube:
+    category: "22"  # People & Blogs
+  tiktok:
+    enabled: false
